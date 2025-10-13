@@ -11,8 +11,7 @@ class CrossBookingToSubMerchant extends IyzipayResource
 {
     public static function create(CreateCrossBookingRequest $request, Options $options)
     {
-        $url = "/crossbooking/send";
-        $rawResult = parent::httpClient()->post($options->getBaseUrl() . $url, parent::getHttpHeadersV2($url, $request, $options), $request->toJsonString());
+        $rawResult = parent::httpClient()->post($options->getBaseUrl() . "/crossbooking/send", parent::getHttpHeaders($request, $options), $request->toJsonString());
         return CrossBookingToSubMerchantMapper::create($rawResult)->jsonDecode()->mapCrossBookingToSubMerchant(new CrossBookingToSubMerchant());
     }
 }

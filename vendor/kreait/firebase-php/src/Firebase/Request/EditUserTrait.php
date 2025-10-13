@@ -21,21 +21,13 @@ use function preg_replace;
 trait EditUserTrait
 {
     protected ?string $uid = null;
-
     protected ?string $email = null;
-
     protected ?string $displayName = null;
-
     protected ?bool $emailIsVerified = null;
-
     protected ?string $phoneNumber = null;
-
     protected ?string $photoUrl = null;
-
     protected ?bool $markAsEnabled = null;
-
     protected ?bool $markAsDisabled = null;
-
     protected ?string $clearTextPassword = null;
 
     /**

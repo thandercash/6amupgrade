@@ -10,8 +10,7 @@ class BasicPayment extends BasicPaymentResource
 {
     public static function create(CreateBasicPaymentRequest $request, Options $options)
     {
-        $url = "/payment/auth/basic";
-        $rawResult = parent::httpClient()->post($options->getBaseUrl() . $url, parent::getHttpHeadersV2($url, $request, $options), $request->toJsonString());
+        $rawResult = parent::httpClient()->post($options->getBaseUrl() . "/payment/auth/basic", parent::getHttpHeaders($request, $options), $request->toJsonString());
         return BasicPaymentMapper::create($rawResult)->jsonDecode()->mapBasicPayment(new BasicPayment());
     }
 }

@@ -64,11 +64,7 @@ class GateCollector extends MessagesCollector
         if (isset($arguments[0])) {
             if ($arguments[0] instanceof Model) {
                 $model = $arguments[0];
-                if ($model->getKeyName() && isset($model[$model->getKeyName()])) {
-                    $target = get_class($model) . '(' . $model->getKeyName() . '=' . $model->getKey() . ')';
-                } else {
-                    $target = get_class($model);
-                }
+                $target = get_class($model) . '(' . $model->getKeyName() .'=' . $model->getKey().')';
             } else if (is_string($arguments[0])) {
                 $target = $arguments[0];
             }

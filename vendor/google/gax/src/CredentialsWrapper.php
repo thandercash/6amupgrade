@@ -34,22 +34,25 @@ namespace Google\ApiCore;
 use DomainException;
 use Exception;
 use Google\Auth\ApplicationDefaultCredentials;
+use Google\Auth\ProjectIdProviderInterface;
 use Google\Auth\Cache\MemoryCacheItemPool;
-use Google\Auth\Credentials\GCECredentials;
 use Google\Auth\Credentials\ServiceAccountCredentials;
 use Google\Auth\CredentialsLoader;
 use Google\Auth\FetchAuthTokenCache;
 use Google\Auth\FetchAuthTokenInterface;
 use Google\Auth\GetQuotaProjectInterface;
 use Google\Auth\GetUniverseDomainInterface;
-use Google\Auth\ProjectIdProviderInterface;
+use Google\Auth\Credentials\GCECredentials;
+use Google\Auth\HttpHandler\Guzzle6HttpHandler;
+use Google\Auth\HttpHandler\Guzzle7HttpHandler;
+use Google\Auth\HttpHandler\HttpHandlerFactory;
 use Google\Auth\UpdateMetadataInterface;
 use Psr\Cache\CacheItemPoolInterface;
 
 /**
  * The CredentialsWrapper object provides a wrapper around a FetchAuthTokenInterface.
  */
-class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProviderInterface
+class CredentialsWrapper implements ProjectIdProviderInterface
 {
     use ValidationTrait;
 
@@ -75,7 +78,7 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
      */
     public function __construct(
         FetchAuthTokenInterface $credentialsFetcher,
-        ?callable $authHttpHandler = null,
+        callable $authHttpHandler = null,
         string $universeDomain = GetUniverseDomainInterface::DEFAULT_UNIVERSE_DOMAIN
     ) {
         $this->credentialsFetcher = $credentialsFetcher;
@@ -192,7 +195,7 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
     /**
      * @return string|null The quota project associated with the credentials.
      */
-    public function getQuotaProject(): ?string
+    public function getQuotaProject()
     {
         if ($this->credentialsFetcher instanceof GetQuotaProjectInterface) {
             return $this->credentialsFetcher->getQuotaProject();
@@ -200,7 +203,7 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
         return null;
     }
 
-    public function getProjectId(?callable $httpHandler = null): ?string
+    public function getProjectId(callable $httpHandler = null): ?string
     {
         // Ensure that FetchAuthTokenCache does not throw an exception
         if ($this->credentialsFetcher instanceof FetchAuthTokenCache
@@ -236,7 +239,7 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
      * @param string $audience optional audience for self-signed JWTs.
      * @return callable Callable function that returns an authorization header.
      */
-    public function getAuthorizationHeaderCallback($audience = null): ?callable
+    public function getAuthorizationHeaderCallback($audience = null)
     {
         // NOTE: changes to this function should be treated carefully and tested thoroughly. It will
         // be passed into the gRPC c extension, and changes have the potential to trigger very
@@ -268,10 +271,8 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
 
     /**
      * Verify that the expected universe domain matches the universe domain from the credentials.
-     *
-     * @throws ValidationException if the universe domain does not match.
      */
-    public function checkUniverseDomain(): void
+    public function checkUniverseDomain()
     {
         if (false === $this->hasCheckedUniverse && $this->shouldCheckUniverseDomain()) {
             $credentialsUniverse = $this->credentialsFetcher instanceof GetUniverseDomainInterface
@@ -317,12 +318,12 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
      * @throws ValidationException
      */
     private static function buildApplicationDefaultCredentials(
-        ?array $scopes = null,
-        ?callable $authHttpHandler = null,
-        ?array $authCacheOptions = null,
-        ?CacheItemPoolInterface $authCache = null,
+        array $scopes = null,
+        callable $authHttpHandler = null,
+        array $authCacheOptions = null,
+        CacheItemPoolInterface $authCache = null,
         $quotaProject = null,
-        ?array $defaultScopes = null
+        array $defaultScopes = null
     ) {
         try {
             return ApplicationDefaultCredentials::getCredentials(
@@ -334,7 +335,7 @@ class CredentialsWrapper implements HeaderCredentialsInterface, ProjectIdProvide
                 $defaultScopes
             );
         } catch (DomainException $ex) {
-            throw new ValidationException('Could not construct ApplicationDefaultCredentials', $ex->getCode(), $ex);
+            throw new ValidationException("Could not construct ApplicationDefaultCredentials", $ex->getCode(), $ex);
         }
     }
 

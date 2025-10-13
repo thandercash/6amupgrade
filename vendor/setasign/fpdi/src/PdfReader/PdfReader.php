@@ -109,7 +109,7 @@ class PdfReader
     /**
      * Get a page instance.
      *
-     * @param int|numeric-string $pageNumber
+     * @param int $pageNumber
      * @return Page
      * @throws PdfTypeException
      * @throws CrossReferenceException

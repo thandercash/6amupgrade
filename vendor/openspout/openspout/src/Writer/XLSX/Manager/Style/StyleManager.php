@@ -243,7 +243,7 @@ final class StyleManager extends CommonStyleManager
 
             $content .= \sprintf(' applyBorder="%d"', (bool) $style->getBorder());
 
-            if ($style->shouldApplyCellAlignment() || $style->shouldApplyCellVerticalAlignment() || $style->hasSetWrapText() || $style->shouldShrinkToFit() || $style->hasSetTextRotation()) {
+            if ($style->shouldApplyCellAlignment() || $style->shouldApplyCellVerticalAlignment() || $style->hasSetWrapText() || $style->shouldShrinkToFit()) {
                 $content .= ' applyAlignment="1">';
                 $content .= '<alignment';
                 if ($style->shouldApplyCellAlignment()) {
@@ -257,9 +257,6 @@ final class StyleManager extends CommonStyleManager
                 }
                 if ($style->shouldShrinkToFit()) {
                     $content .= ' shrinkToFit="true"';
-                }
-                if ($style->hasSetTextRotation()) {
-                    $content .= \sprintf(' textRotation="%s"', $style->textRotation());
                 }
 
                 $content .= '/>';

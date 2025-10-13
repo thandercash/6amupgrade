@@ -10,8 +10,7 @@ class Refund extends RefundResource
 {
     public static function create(CreateRefundRequest $request, Options $options)
     {
-        $url = "/payment/refund";
-        $rawResult = parent::httpClient()->post($options->getBaseUrl() . $url, parent::getHttpHeadersV2($url, $request, $options), $request->toJsonString());
+        $rawResult = parent::httpClient()->post($options->getBaseUrl() . "/payment/refund", parent::getHttpHeaders($request, $options), $request->toJsonString());
         return RefundMapper::create($rawResult)->jsonDecode()->mapRefund(new Refund());
     }
 }

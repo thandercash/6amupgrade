@@ -48,8 +48,7 @@ $decoded = JWT::decode($jwt, new Key($key, 'HS256'));
 print_r($decoded);
 
 // Pass a stdClass in as the third parameter to get the decoded header values
-$headers = new stdClass();
-$decoded = JWT::decode($jwt, new Key($key, 'HS256'), $headers);
+$decoded = JWT::decode($jwt, new Key($key, 'HS256'), $headers = new stdClass());
 print_r($headers);
 
 /*

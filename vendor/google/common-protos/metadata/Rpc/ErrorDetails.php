@@ -17,7 +17,7 @@ class ErrorDetails
         \GPBMetadata\Google\Protobuf\Duration::initOnce();
         $pool->internalAddGeneratedFile(
             '
-³	
+ê
 google/rpc/error_details.proto
 google.rpc"“
 	ErrorInfo
@@ -44,15 +44,13 @@ violations (2).google.rpc.PreconditionFailure.Violation?
 	Violation
 type (	
 subject (	
-description (	"Ì
+description (	"ƒ
 
 BadRequest?
-field_violations (2%.google.rpc.BadRequest.FieldViolation}
+field_violations (2%.google.rpc.BadRequest.FieldViolation4
 FieldViolation
 field (	
-description (	
-reason (	7
-localized_message (2.google.rpc.LocalizedMessage"7
+description (	"7
 RequestInfo
 
 request_id (	

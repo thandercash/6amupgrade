@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kreait\Firebase\Messaging;
 
 use JsonSerializable;
+use Kreait\Firebase\Exception\InvalidArgumentException;
 
 use function array_filter;
 
@@ -17,6 +18,9 @@ use function array_filter;
  */
 final class Notification implements JsonSerializable
 {
+    /**
+     * @throws InvalidArgumentException if both title and body are null
+     */
     private function __construct(
         private ?string $title = null,
         private ?string $body = null,
@@ -24,6 +28,9 @@ final class Notification implements JsonSerializable
     ) {
     }
 
+    /**
+     * @throws InvalidArgumentException if both title and body are null
+     */
     public static function create(?string $title = null, ?string $body = null, ?string $imageUrl = null): self
     {
         return new self($title, $body, $imageUrl);
@@ -35,6 +42,8 @@ final class Notification implements JsonSerializable
      *     body?: string,
      *     image?: string
      * } $data
+     *
+     * @throws InvalidArgumentException if both title and body are null
      */
     public static function fromArray(array $data): self
     {

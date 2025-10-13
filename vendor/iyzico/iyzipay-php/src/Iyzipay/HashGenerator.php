@@ -4,10 +4,9 @@ namespace Iyzipay;
 
 class HashGenerator
 {
-    public static function generateHash($apiKey, $secretKey, $randomString, $request)
+    public static function generateHash($apiKey, $secretKey, $randomString, Request $request)
     {
-        $pKIRequestString = $request ? $request->toPKIRequestString() : '';
-        $hashStr = $apiKey . $randomString . $secretKey . $pKIRequestString;
+        $hashStr = $apiKey . $randomString . $secretKey . $request->toPKIRequestString();
         return base64_encode(sha1($hashStr, true));
     }
 }
